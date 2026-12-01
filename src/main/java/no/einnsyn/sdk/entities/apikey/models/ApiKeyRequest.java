@@ -29,18 +29,26 @@ public class ApiKeyRequest extends BaseRequest {
    */
   protected String expiresAt;
 
+  /**
+   * Create a key with a higher rate limit. Only admins can set this, and only when the key is
+   * created.
+   */
+  protected Boolean highVolume;
+
   public ApiKeyRequest(
       String externalId,
       String accessibleAfter,
       String name,
       ExpandableField<EnhetRequest> enhet,
       ExpandableField<BrukerRequest> bruker,
-      String expiresAt) {
+      String expiresAt,
+      Boolean highVolume) {
     super(externalId, accessibleAfter);
     this.name = name;
     this.enhet = enhet;
     this.bruker = bruker;
     this.expiresAt = expiresAt;
+    this.highVolume = highVolume;
   }
 
   /**
@@ -67,6 +75,14 @@ public class ApiKeyRequest extends BaseRequest {
    */
   public String getExpiresAt() {
     return expiresAt;
+  }
+
+  /**
+   * Create a key with a higher rate limit. Only admins can set this, and only when the key is
+   * created.
+   */
+  public Boolean getHighVolume() {
+    return highVolume;
   }
 
   public static Builder builder() {
@@ -111,6 +127,12 @@ public class ApiKeyRequest extends BaseRequest {
     protected String expiresAt;
 
     /**
+     * Create a key with a higher rate limit. Only admins can set this, and only when the key is
+     * created.
+     */
+    protected Boolean highVolume;
+
+    /**
      * An external ID for the resource. This is similar to "systemId", but will be used for legacy
      * IRIs that were used in earlier eInnsyn versions.
      *
@@ -152,6 +174,14 @@ public class ApiKeyRequest extends BaseRequest {
      */
     public String getExpiresAt() {
       return expiresAt;
+    }
+
+    /**
+     * Create a key with a higher rate limit. Only admins can set this, and only when the key is
+     * created.
+     */
+    public Boolean getHighVolume() {
+      return highVolume;
     }
 
     /**
@@ -216,6 +246,15 @@ public class ApiKeyRequest extends BaseRequest {
       return this;
     }
 
+    /**
+     * Create a key with a higher rate limit. Only admins can set this, and only when the key is
+     * created.
+     */
+    public Builder highVolume(Boolean highVolume) {
+      this.highVolume = highVolume;
+      return this;
+    }
+
     public ApiKeyRequest build() {
       return new ApiKeyRequest(
           this.externalId,
@@ -223,7 +262,8 @@ public class ApiKeyRequest extends BaseRequest {
           this.name,
           this.enhet,
           this.bruker,
-          this.expiresAt);
+          this.expiresAt,
+          this.highVolume);
     }
   }
 }
