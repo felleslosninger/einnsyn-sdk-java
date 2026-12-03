@@ -10,6 +10,10 @@ public class AuthInfo {
 
   protected AuthTypeEnum authType;
 
+  /**
+   * What the request is authenticated as. `ApiKey` means an API key that acts as neither an Enhet
+   * nor a Bruker, like a key with `public` access. `id` is then the id of the key.
+   */
   protected TypeEnum type;
 
   protected String id;
@@ -30,6 +34,10 @@ public class AuthInfo {
     return authType;
   }
 
+  /**
+   * What the request is authenticated as. `ApiKey` means an API key that acts as neither an Enhet
+   * nor a Bruker, like a key with `public` access. `id` is then the id of the key.
+   */
   public TypeEnum getType() {
     return type;
   }
