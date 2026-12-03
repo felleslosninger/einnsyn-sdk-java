@@ -9,7 +9,9 @@ public enum TypeEnum {
   @SerializedName("Bruker")
   BRUKER("Bruker"),
   @SerializedName("Enhet")
-  ENHET("Enhet");
+  ENHET("Enhet"),
+  @SerializedName("ApiKey")
+  APIKEY("ApiKey");
 
   private final String value;
 
