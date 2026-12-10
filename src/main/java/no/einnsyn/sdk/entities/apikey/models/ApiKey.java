@@ -36,6 +36,13 @@ public class ApiKey extends Base {
    */
   protected String expiresAt;
 
+  /**
+   * What requests using this key are allowed to do. `write` (the default) gives the access of the
+   * Enhet or Bruker the key is associated with. `public` gives the same access as a request without
+   * authentication. Can only be set when the key is created.
+   */
+  protected AccessEnum access;
+
   public String getEntity() {
     return entity;
   }
@@ -72,5 +79,14 @@ public class ApiKey extends Base {
    */
   public String getExpiresAt() {
     return expiresAt;
+  }
+
+  /**
+   * What requests using this key are allowed to do. `write` (the default) gives the access of the
+   * Enhet or Bruker the key is associated with. `public` gives the same access as a request without
+   * authentication. Can only be set when the key is created.
+   */
+  public AccessEnum getAccess() {
+    return access;
   }
 }

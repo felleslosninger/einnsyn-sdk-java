@@ -30,6 +30,13 @@ public class ApiKeyRequest extends BaseRequest {
   protected String expiresAt;
 
   /**
+   * What requests using this key are allowed to do. `write` (the default) gives the access of the
+   * Enhet or Bruker the key is associated with. `public` gives the same access as a request without
+   * authentication. Can only be set when the key is created.
+   */
+  protected AccessEnum access;
+
+  /**
    * Create a key with a higher rate limit. Only admins can set this, and only when the key is
    * created.
    */
@@ -42,12 +49,14 @@ public class ApiKeyRequest extends BaseRequest {
       ExpandableField<EnhetRequest> enhet,
       ExpandableField<BrukerRequest> bruker,
       String expiresAt,
+      AccessEnum access,
       Boolean highVolume) {
     super(externalId, accessibleAfter);
     this.name = name;
     this.enhet = enhet;
     this.bruker = bruker;
     this.expiresAt = expiresAt;
+    this.access = access;
     this.highVolume = highVolume;
   }
 
@@ -75,6 +84,15 @@ public class ApiKeyRequest extends BaseRequest {
    */
   public String getExpiresAt() {
     return expiresAt;
+  }
+
+  /**
+   * What requests using this key are allowed to do. `write` (the default) gives the access of the
+   * Enhet or Bruker the key is associated with. `public` gives the same access as a request without
+   * authentication. Can only be set when the key is created.
+   */
+  public AccessEnum getAccess() {
+    return access;
   }
 
   /**
@@ -127,6 +145,13 @@ public class ApiKeyRequest extends BaseRequest {
     protected String expiresAt;
 
     /**
+     * What requests using this key are allowed to do. `write` (the default) gives the access of the
+     * Enhet or Bruker the key is associated with. `public` gives the same access as a request
+     * without authentication. Can only be set when the key is created.
+     */
+    protected AccessEnum access;
+
+    /**
      * Create a key with a higher rate limit. Only admins can set this, and only when the key is
      * created.
      */
@@ -174,6 +199,15 @@ public class ApiKeyRequest extends BaseRequest {
      */
     public String getExpiresAt() {
       return expiresAt;
+    }
+
+    /**
+     * What requests using this key are allowed to do. `write` (the default) gives the access of the
+     * Enhet or Bruker the key is associated with. `public` gives the same access as a request
+     * without authentication. Can only be set when the key is created.
+     */
+    public AccessEnum getAccess() {
+      return access;
     }
 
     /**
@@ -247,6 +281,16 @@ public class ApiKeyRequest extends BaseRequest {
     }
 
     /**
+     * What requests using this key are allowed to do. `write` (the default) gives the access of the
+     * Enhet or Bruker the key is associated with. `public` gives the same access as a request
+     * without authentication. Can only be set when the key is created.
+     */
+    public Builder access(AccessEnum access) {
+      this.access = access;
+      return this;
+    }
+
+    /**
      * Create a key with a higher rate limit. Only admins can set this, and only when the key is
      * created.
      */
@@ -263,6 +307,7 @@ public class ApiKeyRequest extends BaseRequest {
           this.enhet,
           this.bruker,
           this.expiresAt,
+          this.access,
           this.highVolume);
     }
   }
