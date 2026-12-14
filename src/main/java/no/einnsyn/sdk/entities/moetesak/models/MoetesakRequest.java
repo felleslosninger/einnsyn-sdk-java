@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import no.einnsyn.sdk.common.expandablefield.ExpandableField;
 import no.einnsyn.sdk.entities.dokumentbeskrivelse.models.DokumentbeskrivelseRequest;
 import no.einnsyn.sdk.entities.enhet.models.EnhetRequest;
+import no.einnsyn.sdk.entities.journalpost.models.JournalpostRequest;
 import no.einnsyn.sdk.entities.korrespondansepart.models.KorrespondansepartRequest;
 import no.einnsyn.sdk.entities.matrikkelnummer.models.MatrikkelnummerRequest;
 import no.einnsyn.sdk.entities.moetemappe.models.MoetemappeRequest;
@@ -50,7 +51,13 @@ public class MoetesakRequest extends RegistreringRequest {
   /** Legacy field for the meeting case type. */
   protected String legacyMoetesakstype;
 
-  /** Legacy field for a reference to another meeting case. */
+  /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+  protected ExpandableField<JournalpostRequest> journalpost;
+
+  /**
+   * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+   * journalpost is set.
+   */
   protected String legacyReferanseTilMoetesak;
 
   public MoetesakRequest(
@@ -78,6 +85,7 @@ public class MoetesakRequest extends RegistreringRequest {
       ExpandableField<VedtakRequest> vedtak,
       ExpandableField<MoetemappeRequest> moetemappe,
       String legacyMoetesakstype,
+      ExpandableField<JournalpostRequest> journalpost,
       String legacyReferanseTilMoetesak) {
     super(
         externalId,
@@ -104,6 +112,7 @@ public class MoetesakRequest extends RegistreringRequest {
     this.vedtak = vedtak;
     this.moetemappe = moetemappe;
     this.legacyMoetesakstype = legacyMoetesakstype;
+    this.journalpost = journalpost;
     this.legacyReferanseTilMoetesak = legacyReferanseTilMoetesak;
   }
 
@@ -157,7 +166,15 @@ public class MoetesakRequest extends RegistreringRequest {
     return legacyMoetesakstype;
   }
 
-  /** Legacy field for a reference to another meeting case. */
+  /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+  public ExpandableField<JournalpostRequest> getJournalpost() {
+    return journalpost;
+  }
+
+  /**
+   * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+   * journalpost is set.
+   */
   public String getLegacyReferanseTilMoetesak() {
     return legacyReferanseTilMoetesak;
   }
@@ -264,7 +281,13 @@ public class MoetesakRequest extends RegistreringRequest {
     /** Legacy field for the meeting case type. */
     protected String legacyMoetesakstype;
 
-    /** Legacy field for a reference to another meeting case. */
+    /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+    protected ExpandableField<JournalpostRequest> journalpost;
+
+    /**
+     * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+     * journalpost is set.
+     */
     protected String legacyReferanseTilMoetesak;
 
     /**
@@ -408,7 +431,15 @@ public class MoetesakRequest extends RegistreringRequest {
       return legacyMoetesakstype;
     }
 
-    /** Legacy field for a reference to another meeting case. */
+    /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+    public ExpandableField<JournalpostRequest> getJournalpost() {
+      return journalpost;
+    }
+
+    /**
+     * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+     * journalpost is set.
+     */
     public String getLegacyReferanseTilMoetesak() {
       return legacyReferanseTilMoetesak;
     }
@@ -709,7 +740,22 @@ public class MoetesakRequest extends RegistreringRequest {
       return this;
     }
 
-    /** Legacy field for a reference to another meeting case. */
+    /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+    public Builder journalpost(JournalpostRequest journalpost) {
+      this.journalpost = new ExpandableField<>(journalpost);
+      return this;
+    }
+
+    /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+    public Builder journalpost(String id) {
+      this.journalpost = new ExpandableField<>(id);
+      return this;
+    }
+
+    /**
+     * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+     * journalpost is set.
+     */
     public Builder legacyReferanseTilMoetesak(String legacyReferanseTilMoetesak) {
       this.legacyReferanseTilMoetesak = legacyReferanseTilMoetesak;
       return this;
@@ -741,6 +787,7 @@ public class MoetesakRequest extends RegistreringRequest {
           this.vedtak,
           this.moetemappe,
           this.legacyMoetesakstype,
+          this.journalpost,
           this.legacyReferanseTilMoetesak);
     }
   }

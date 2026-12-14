@@ -48,7 +48,10 @@ public class Enhet extends Base {
   /** The primary contact phone number for the unit. */
   protected String kontaktpunktTelefon;
 
-  /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+  /**
+   * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+   * Enhets acting as a Journalenhet (the one publishing data).
+   */
   protected String innsynskravEpost;
 
   /**
@@ -154,7 +157,10 @@ public class Enhet extends Base {
     return kontaktpunktTelefon;
   }
 
-  /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+  /**
+   * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+   * Enhets acting as a Journalenhet (the one publishing data).
+   */
   public String getInnsynskravEpost() {
     return innsynskravEpost;
   }

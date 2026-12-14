@@ -7,6 +7,7 @@ import java.util.List;
 import no.einnsyn.sdk.common.expandablefield.ExpandableField;
 import no.einnsyn.sdk.entities.enhet.models.Enhet;
 import no.einnsyn.sdk.entities.innsynskrav.models.Innsynskrav;
+import no.einnsyn.sdk.entities.moetesak.models.Moetesak;
 import no.einnsyn.sdk.entities.registrering.models.Registrering;
 import no.einnsyn.sdk.entities.saksmappe.models.Saksmappe;
 import no.einnsyn.sdk.entities.skjerming.models.Skjerming;
@@ -60,6 +61,9 @@ public class Journalpost extends Registrering {
    * The authenticated user's own requests for access to this record. Only set for logged-in users.
    */
   protected List<ExpandableField<Innsynskrav>> innsynskrav;
+
+  /** Meeting cases that refer to this record, typically as their saksframlegg. */
+  protected List<ExpandableField<Moetesak>> moetesak;
 
   public String getEntity() {
     return entity;
@@ -132,5 +136,10 @@ public class Journalpost extends Registrering {
    */
   public List<ExpandableField<Innsynskrav>> getInnsynskrav() {
     return innsynskrav;
+  }
+
+  /** Meeting cases that refer to this record, typically as their saksframlegg. */
+  public List<ExpandableField<Moetesak>> getMoetesak() {
+    return moetesak;
   }
 }

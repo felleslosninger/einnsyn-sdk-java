@@ -49,7 +49,10 @@ public class EnhetRequest extends BaseRequest {
   /** The primary contact phone number for the unit. */
   protected String kontaktpunktTelefon;
 
-  /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+  /**
+   * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+   * Enhets acting as a Journalenhet (the one publishing data).
+   */
   protected String innsynskravEpost;
 
   /**
@@ -205,7 +208,10 @@ public class EnhetRequest extends BaseRequest {
     return kontaktpunktTelefon;
   }
 
-  /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+  /**
+   * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+   * Enhets acting as a Journalenhet (the one publishing data).
+   */
   public String getInnsynskravEpost() {
     return innsynskravEpost;
   }
@@ -338,7 +344,10 @@ public class EnhetRequest extends BaseRequest {
     /** The primary contact phone number for the unit. */
     protected String kontaktpunktTelefon;
 
-    /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+    /**
+     * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+     * Enhets acting as a Journalenhet (the one publishing data).
+     */
     protected String innsynskravEpost;
 
     /**
@@ -462,7 +471,10 @@ public class EnhetRequest extends BaseRequest {
       return kontaktpunktTelefon;
     }
 
-    /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+    /**
+     * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+     * Enhets acting as a Journalenhet (the one publishing data).
+     */
     public String getInnsynskravEpost() {
       return innsynskravEpost;
     }
@@ -626,7 +638,10 @@ public class EnhetRequest extends BaseRequest {
       return this;
     }
 
-    /** The dedicated email address for receiving Freedom of Information (FOI) requests. */
+    /**
+     * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for
+     * Enhets acting as a Journalenhet (the one publishing data).
+     */
     public Builder innsynskravEpost(String innsynskravEpost) {
       this.innsynskravEpost = innsynskravEpost;
       return this;
