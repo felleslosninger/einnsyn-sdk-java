@@ -5,6 +5,7 @@ package no.einnsyn.sdk.entities.moetesak.models;
 
 import no.einnsyn.sdk.common.expandablefield.ExpandableField;
 import no.einnsyn.sdk.entities.enhet.models.Enhet;
+import no.einnsyn.sdk.entities.journalpost.models.Journalpost;
 import no.einnsyn.sdk.entities.moetemappe.models.Moetemappe;
 import no.einnsyn.sdk.entities.moetesaksbeskrivelse.models.Moetesaksbeskrivelse;
 import no.einnsyn.sdk.entities.registrering.models.Registrering;
@@ -48,7 +49,13 @@ public class Moetesak extends Registrering {
   /** Legacy field for the meeting case type. */
   protected String legacyMoetesakstype;
 
-  /** Legacy field for a reference to another meeting case. */
+  /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+  protected ExpandableField<Journalpost> journalpost;
+
+  /**
+   * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+   * journalpost is set.
+   */
   protected String legacyReferanseTilMoetesak;
 
   public String getEntity() {
@@ -110,7 +117,15 @@ public class Moetesak extends Registrering {
     return legacyMoetesakstype;
   }
 
-  /** Legacy field for a reference to another meeting case. */
+  /** The Journalpost this meeting case refers to, typically its saksframlegg. */
+  public ExpandableField<Journalpost> getJournalpost() {
+    return journalpost;
+  }
+
+  /**
+   * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+   * journalpost is set.
+   */
   public String getLegacyReferanseTilMoetesak() {
     return legacyReferanseTilMoetesak;
   }
