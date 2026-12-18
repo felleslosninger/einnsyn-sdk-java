@@ -21,14 +21,24 @@ public class SavedSearchParameters {
   protected SortOrderEnum sortOrder;
 
   /**
-   * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-   * and the unique id.
+   * Starts the page immediately after the cursor.
+   *
+   * <p>Use the two cursor values from the `next` link. The first is the result's value for the
+   * field selected by `sortBy`. The second is the result's unique ID.
+   *
+   * <p>You can also pass a single result ID or slug. If it does not identify a result that matches
+   * the search, the API returns `400 Bad Request`.
    */
   protected List<String> startingAfter;
 
   /**
-   * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-   * and the unique id.
+   * Ends the page immediately before the cursor.
+   *
+   * <p>Use the two cursor values from the `previous` link. The first is the result's value for the
+   * field selected by `sortBy`. The second is the result's unique ID.
+   *
+   * <p>You can also pass a single result ID or slug. If it does not identify a result that matches
+   * the search, the API returns `400 Bad Request`.
    */
   protected List<String> endingBefore;
 
@@ -265,16 +275,26 @@ public class SavedSearchParameters {
   }
 
   /**
-   * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-   * and the unique id.
+   * Starts the page immediately after the cursor.
+   *
+   * <p>Use the two cursor values from the `next` link. The first is the result's value for the
+   * field selected by `sortBy`. The second is the result's unique ID.
+   *
+   * <p>You can also pass a single result ID or slug. If it does not identify a result that matches
+   * the search, the API returns `400 Bad Request`.
    */
   public List<String> getStartingAfter() {
     return startingAfter;
   }
 
   /**
-   * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-   * and the unique id.
+   * Ends the page immediately before the cursor.
+   *
+   * <p>Use the two cursor values from the `previous` link. The first is the result's value for the
+   * field selected by `sortBy`. The second is the result's unique ID.
+   *
+   * <p>You can also pass a single result ID or slug. If it does not identify a result that matches
+   * the search, the API returns `400 Bad Request`.
    */
   public List<String> getEndingBefore() {
     return endingBefore;
@@ -502,14 +522,24 @@ public class SavedSearchParameters {
     protected SortOrderEnum sortOrder;
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Starts the page immediately after the cursor.
+     *
+     * <p>Use the two cursor values from the `next` link. The first is the result's value for the
+     * field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     protected List<String> startingAfter;
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Ends the page immediately before the cursor.
+     *
+     * <p>Use the two cursor values from the `previous` link. The first is the result's value for
+     * the field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     protected List<String> endingBefore;
 
@@ -662,16 +692,26 @@ public class SavedSearchParameters {
     }
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Starts the page immediately after the cursor.
+     *
+     * <p>Use the two cursor values from the `next` link. The first is the result's value for the
+     * field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     public List<String> getStartingAfter() {
       return startingAfter;
     }
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Ends the page immediately before the cursor.
+     *
+     * <p>Use the two cursor values from the `previous` link. The first is the result's value for
+     * the field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     public List<String> getEndingBefore() {
       return endingBefore;
@@ -910,8 +950,13 @@ public class SavedSearchParameters {
     }
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Starts the page immediately after the cursor.
+     *
+     * <p>Use the two cursor values from the `next` link. The first is the result's value for the
+     * field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     public Builder startingAfter(List<String> startingAfter) {
       this.startingAfter = startingAfter;
@@ -919,8 +964,13 @@ public class SavedSearchParameters {
     }
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Starts the page immediately after the cursor.
+     *
+     * <p>Use the two cursor values from the `next` link. The first is the result's value for the
+     * field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     public Builder addStartingAfter(String startingAfter) {
       if (this.startingAfter == null) {
@@ -931,8 +981,13 @@ public class SavedSearchParameters {
     }
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Ends the page immediately before the cursor.
+     *
+     * <p>Use the two cursor values from the `previous` link. The first is the result's value for
+     * the field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     public Builder endingBefore(List<String> endingBefore) {
       this.endingBefore = endingBefore;
@@ -940,8 +995,13 @@ public class SavedSearchParameters {
     }
 
     /**
-     * A cursor for use in pagination. This is a list of size two, the value of the sortBy property
-     * and the unique id.
+     * Ends the page immediately before the cursor.
+     *
+     * <p>Use the two cursor values from the `previous` link. The first is the result's value for
+     * the field selected by `sortBy`. The second is the result's unique ID.
+     *
+     * <p>You can also pass a single result ID or slug. If it does not identify a result that
+     * matches the search, the API returns `400 Bad Request`.
      */
     public Builder addEndingBefore(String endingBefore) {
       if (this.endingBefore == null) {
